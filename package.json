@@ -1,0 +1,41 @@
+{
+  "name": "@umon752/web-odometer",
+  "version": "1.0.0",
+  "description": "A Web Component for creating smooth number rolling animations with customizable transitions",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "web-component",
+    "odometer",
+    "counter",
+    "number-animation",
+    "scroll-animation",
+    "custom-element",
+    "typescript"
+  ],
+  "author": "YI CHIEH <umon752@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/umon752/web-odometer"
+  },
+  "bugs": {
+    "url": "https://github.com/umon752/web-odometer/issues"
+  },
+  "homepage": "https://github.com/umon752/web-odometer#readme",
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

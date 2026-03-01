@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Odometer Component</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    web-odometer {
+      display: inline-block;
+      font-size: 48px;
+      font-weight: bold;
+      color: #333;
+      margin: 10px 0;
+    }
+    
+    .demo-section {
+      margin: 30px 0;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    
+    .demo-section h2 {
+      margin-top: 0;
+      color: #666;
+      font-size: 18px;
+    }
+    
+    .controls {
+      margin-top: 20px;
+    }
+    
+    .controls input {
+      padding: 8px 12px;
+      margin: 5px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      width: 200px;
+    }
+    
+    button {
+      padding: 8px 16px;
+      margin: 5px;
+      border: none;
+      border-radius: 4px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    button:hover {
+      background-color: #0056b3;
+    }
+    
+    .log {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #f5f5f5;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .log-item {
+      margin: 2px 0;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>Web Odometer Component 示範</h1>
+  
+  <div class="demo-section">
+    <h2>範例 1: 超過 999 會顯示 +</h2>
+    <web-odometer odometer-count="1000" odometer-max-count="999"></web-odometer>
+  </div>
+
+  <div class="demo-section">
+    <h2>範例 2: 預設超過 99999 會顯示 +</h2>
+    <web-odometer odometer-count="100000"></web-odometer>
+  </div>
+
+  <div class="demo-section">
+    <h2>範例 3: 預設超過 99999 會顯示 +</h2>
+    <web-odometer odometer-count="5432"></web-odometer>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="js-run">執行所有動畫</button>
+    <br>
+    <input type="number" placeholder="請輸入數字" class="js-input">
+    <button type="button" class="js-update-btn">更新第一個項目數字</button>
+  </div>
+
+  <div class="log">
+    <div class="log-title"><strong>事件日誌:</strong></div>
+    <div id="log-content"></div>
+  </div>
+  
+  <script type="module">
+    import { WebOdometer } from './dist/index.js';
+
+    // 取得所有 web-odometer 元件
+    const odometerEls = document.querySelectorAll('web-odometer');
+
+    //----------------------------
+    // 事件監聽器 - 監聽所有事件
+    //----------------------------
+    const logContent = document.getElementById('log-content');
+    
+    function addLog(message) {
+      const logItem = document.createElement('div');
+      logItem.className = 'log-item';
+      logItem.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+      logContent.insertBefore(logItem, logContent.firstChild);
+      
+      // 限制日誌數量
+      while (logContent.children.length > 50) {
+        logContent.removeChild(logContent.lastChild);
+      }
+    }
+
+    odometerEls.forEach((el) => {
+      el.addEventListener('web-odometer:init', (e) => {
+        addLog(`初始化: ${e.detail.value}`);
+      });
+
+      el.addEventListener('web-odometer:run', (e) => {
+        addLog(`執行動畫: ${e.detail.value}`);
+      });
+
+      el.addEventListener('web-odometer:update', (e) => {
+        addLog(`✓ 更新數值: ${e.detail.value}`);
+      });
+    });
+
+    //----------------------------
+    // 方法
+    //----------------------------
+    const runBtn = document.querySelector('.js-run');
+    runBtn.addEventListener('click', (e) => {
+      odometerEls.forEach((el) => {
+        el.run();
+      });
+    });
+
+    // update
+    const updateBtn = document.querySelector('.js-update-btn');
+    const input = document.querySelector('.js-input');
+    updateBtn.addEventListener('click', () => {
+      const value = input.value;
+      if (value) {
+        odometerEls[0].update(value);
+      }
+    });
+  </script>
+</body>
+</html>
