@@ -258,21 +258,6 @@ odometer.addEventListener('web-odometer:update', (e) => {
 - Safari 13.1+
 - Opera 66+
 
-## 開發
-
-```bash
-# 安裝依賴
-npm install
-
-# 編譯 TypeScript
-npm run build
-
-# 發布（需先設定 npm Trusted Publisher）
-npm version patch
-git push origin main --tags
-# 在 GitHub 建立 Release
-```
-
 ## License
 
 MIT
